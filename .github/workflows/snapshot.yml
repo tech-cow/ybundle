@@ -1,0 +1,29 @@
+name: Snapshot
+on:
+  push:
+    branches: [main]
+    paths: ['snapshot/**', '.github/workflows/snapshot.yml']
+  pull_request:
+    paths: ['snapshot/**', '.github/workflows/snapshot.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: snapshot
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: ./Tools/package.sh
+      - name: Check the unzipped release
+        run: |
+          cd build/release
+          shasum -a 256 -c SHA256SUMS
+          unzip -q Snapshot-*.zip -d "$RUNNER_TEMP/unpacked"
+          codesign --verify --strict "$RUNNER_TEMP/unpacked/Snapshot.app"
+          "$RUNNER_TEMP/unpacked/Snapshot.app/Contents/MacOS/Snapshot" --check-config Snapshot.defaults.json

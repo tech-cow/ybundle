@@ -1,0 +1,12 @@
+{
+  "shortcutKey": "A",
+  "initialTool": "spotlight",
+  "penColor": "#DB000E",
+  "strokeWidth": 4,
+  "counterRadius": 20,
+  "highlighterWidth": 20,
+  "mosaicBlockSize": 12,
+  "textSize": 48,
+  "recordingFPS": 30,
+  "ocrLanguages": ["zh-Hans", "en-US", "zh-Hant"]
+}
